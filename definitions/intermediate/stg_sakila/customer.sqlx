@@ -17,7 +17,11 @@ config {
   }
 }
 
--- raw の列を選択し、staging ビューとして公開する。
+pre_operations {
+  ${require("includes/set-query-labels").setQueryLabels()}
+}
+
+  -- raw の列を選択し、staging ビューとして公開する。
 SELECT
   customer_id,
   store_id,
